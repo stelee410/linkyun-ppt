@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-brand-deep: #065A82;
+  --color-brand-light: #1C7293;
+  --color-brand-accent: #02C39A;
+  --color-bg-light: #F5F8FA;
+  --color-ink: #1A1A2E;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-light text-ink font-sans antialiased overflow-hidden;
+  }
+}
+
+.slide-container {
+  @apply relative w-full h-screen flex items-center justify-center overflow-hidden;
+}
+
+.slide-content {
+  @apply w-full max-w-6xl aspect-video bg-white shadow-2xl rounded-xl overflow-hidden relative;
+}
+
+.slide-dark {
+  @apply bg-brand-deep text-white;
+}
+
+.slide-title {
+  @apply text-4xl font-bold mb-8 text-brand-deep;
+}
+
+.slide-dark .slide-title {
+  @apply text-white;
+}
+
+.card-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.card {
+  @apply p-6 rounded-xl border border-gray-100 bg-white shadow-sm hover:shadow-md transition-shadow;
+}
+
+.accent-number {
+  @apply text-brand-accent font-bold;
+}
+
+.timeline-item {
+  @apply relative pl-8 pb-8 border-l-2 border-brand-accent last:border-0;
+}
+
+.timeline-dot {
+  @apply absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-brand-accent;
+}
